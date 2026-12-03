@@ -9,9 +9,9 @@
 - **Problem:** Calculating distance along a path. 
 - **Solution:** Part one is calculated using a precalculated lookup table for each pair. There's probably a clever way to do part two, but I resorted the input.
 
-### [Day 3](Day%2003) - 
-- **Problem:** 
-- **Solution:** 
+### [Day 3](Day%2003) - Foggy Forest
+- **Problem:** Pathfinding? No! Geometry! 
+- **Solution:** Picking pairs of points and plotting potential positions.
 
 ### [Day 4](Day%2004) - 
 - **Problem:** 
