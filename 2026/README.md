@@ -13,13 +13,13 @@
 - **Problem:** Pathfinding? No! Geometry! 
 - **Solution:** Picking pairs of points and plotting potential positions.
 
-### [Day 4](Day%2004) - 
-- **Problem:** 
-- **Solution:** 
+### [Day 4](Day%2004) - Perilous Pier
+- **Problem:** This is a pattern matching puzzle.
+- **Solution:** `string.Chunk()` did a lot of heavy lifting here. Once a code was chunked, it was a matter of simply reading down each "column"" for matches.
 
-### [Day 5](Day%2005) - 
-- **Problem:** 
-- **Solution:** 
+### [Day 5](Day%2005) - Rhythmic Factory
+- **Problem:** Combinations, with math!
+- **Solution:** Simulated it basically.
 
 ### [Day 6](Day%2006) - 
 - **Problem:** 
