@@ -1,12 +1,13 @@
-﻿namespace Day_06;
+﻿namespace AOC_2026_Day_06;
+
 using BKH.Geometry;
 using System.Numerics;
+
 internal class LightGrid 
 {
     private readonly Dictionary<Point2D, int> _theMap = [];
     private readonly int maxX = 0;
     private readonly int maxY = 0;
-
 
     public LightGrid(string[] puzzleInput)
     {
@@ -101,7 +102,7 @@ internal class LightGrid
                 }
             }
 
-            if( cursor.X == 1) FillMap(idLeft, Point2D.Quadrant.UpperLeft);
+            if (cursor.X == 1) FillMap(idLeft, Point2D.Quadrant.UpperLeft);
             if (cursor.Y == 1) FillMap(idDown, Point2D.Quadrant.LowerRight);
 
             cursor = cursor.OrthogonalNeighbor(Point2D.Direction.Right);
@@ -123,15 +124,6 @@ internal class LightGrid
             vectors.Add(source[0] - source[2]);
         }
 
-        static List<Point2D> LoadIDsFromMap(Dictionary<Point2D, int> map) => [
-                map.Where(x => x.Value == 1).First().Key,
-                map.Where(x => x.Value == 2).First().Key,
-                map.Where(x => x.Value == 3).First().Key,
-                map.Where(x => x.Value == 2026).First().Key,
-            ];
-
-
-
         //The light with ID 1 goes at coordinates 47,30.
         //The light with ID 2 goes at coordinates 29,59.
         //The light with ID 3 goes at coordinates 56,35.
@@ -141,10 +133,17 @@ internal class LightGrid
         List<Point2D> RealID_Vectors = [];
         CalcVectors(RealID_Vectors, RealID);
 
-        List<Point2D> CurrID = LoadIDsFromMap(_theMap);
+        List<Point2D> CurrID = [
+                _theMap.Where(x => x.Value == 1).First().Key,
+                _theMap.Where(x => x.Value == 2).First().Key,
+                _theMap.Where(x => x.Value == 3).First().Key,
+                _theMap.Where(x => x.Value == 2026).First().Key,
+            ];
+
         List<Point2D> CurrID_Vectors = [];
         CalcVectors(CurrID_Vectors, CurrID);
 
+        //Didn't need the flip logic after all...
         //void FlipX() 
         //{ 
         //    for (int y = 0; y <= maxY; y++)
@@ -197,13 +196,14 @@ internal class LightGrid
             }
         }
 
-        return "-0,-0";
+        return "-1,-1";
     }
 
-    public (int x, int y) TranslatePosition(Point2D pos, int _totalRotation)
+    
+    static public (int x, int y) TranslatePosition(Point2D pos, int _totalRotation)
     {
-        //Offset that centerpoint 
-        //float centerPoint = (float)(TileSize - 1) / 2;
+        //Taken from 2020 Day 20 and tweaked. 
+        //pivot around the center of the map. Map is 41 wide, so the center is 20
         float centerPoint = 20;
 
         Vector2 coords = new(pos.X, pos.Y);
@@ -223,10 +223,7 @@ internal class LightGrid
         };
 
         coords = Vector2.Transform(coords, rotationMatrix); // rotate the grid around the center point. 
-
-        //flip AFTER rotation.
-        //if (_isFlipped) coords.X = -coords.X + (TileSize - 1);
-
+        
         return ((int)coords.X, (int)coords.Y);
     }
 }
