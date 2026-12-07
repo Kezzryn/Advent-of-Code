@@ -1,7 +1,6 @@
 ﻿namespace BKH.Geometry;
 
 using System.Numerics;
-using System.Runtime.Intrinsics.X86;
 
 public struct Point2D :
         IComparable<Point2D>,
@@ -181,6 +180,18 @@ public struct Point2D :
             Direction.Down => this + (0, -step),
             Direction.Left => this + (-step, 0),
             Direction.Right => this + (step, 0),
+            _ => throw new NotImplementedException($"Unknown direction {dir}")
+        };
+    }
+
+    public readonly Point2D DiagonalNeighbor(Quadrant dir, int step = 1)
+    {
+        return dir switch
+        {
+            Quadrant.UpperLeft => this + (-step, step),
+            Quadrant.LowerLeft => this + (-step, -step),
+            Quadrant.UpperRight => this + (step, step),
+            Quadrant.LowerRight => this + (step, -step),
             _ => throw new NotImplementedException($"Unknown direction {dir}")
         };
     }
