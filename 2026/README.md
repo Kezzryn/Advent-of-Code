@@ -21,9 +21,9 @@
 - **Problem:** Combinations, with math!
 - **Solution:** Simulated it basically.
 
-### [Day 6](Day%2006) - 
-- **Problem:** 
-- **Solution:** 
+### [Day 6](Day%2006) - Obscured Airfield
+- **Problem:** A tangled mess of grid and wires, graphing!
+- **Solution:** Part one was a fairly straight forward deduction to untangle and plot the map. Part two took some old rotation code and a whole lot of guess and test.
 
 ### [Day 7](Day%2007) - 
 - **Problem:** 
