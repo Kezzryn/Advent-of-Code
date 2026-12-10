@@ -30,8 +30,8 @@
 - **Solution:** 
 
 ### [Day 8](Day%2008) - 
-- **Problem:** 
-- **Solution:** 
+- **Problem:** Rolling up a massive string. 
+- **Solution:** Triangle math. Which I don't really understand.
 
 ### [Day 9](Day%2009) - 
 - **Problem:** 
